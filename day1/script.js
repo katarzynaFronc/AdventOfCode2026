@@ -1,5 +1,4 @@
 import { promises as fs } from "fs";
-import { readFile } from "../day2/script";
 
 const readFile = async (filePath) => {
   try {
@@ -23,4 +22,8 @@ for (const id of identifiers) {
 const array = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
 const result = array.slice(0, 3).reduce((acc, item) => acc * Number(item[0]), 1);
 console.log(result);
-readFile("./day1/inputData.txt");
+
+// second part
+const secondArray = Array.from(counts.entries()).sort((b, a) => b[1] - a[1]);
+const secondResult = secondArray.slice(0, 3).reduce((acc, item) => acc * Number(item[0]), 1);
+console.log(secondResult);
